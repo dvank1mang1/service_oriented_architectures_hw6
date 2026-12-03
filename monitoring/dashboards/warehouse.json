@@ -1,0 +1,78 @@
+{
+  "uid": "warehouse",
+  "title": "warehouse operations",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "consumer lag by partition",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "warehouse-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "consumer_lag{job=\"lag-observer\"}",
+          "legendFormat": "partition {{partition}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "events per second",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "warehouse-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(event_type) (rate(events_processed_total{job=\"consumer\"}[1m]))",
+          "legendFormat": "{{event_type}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "cassandra write errors",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "warehouse-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "increase(cassandra_write_errors_total{job=\"consumer\"}[1m])",
+          "legendFormat": "errors in the last minute"
+        }
+      ]
+    }
+  ]
+}

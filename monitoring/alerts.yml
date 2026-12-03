@@ -1,0 +1,9 @@
+groups:
+  - name: warehouse
+    rules:
+      - alert: WarehouseConsumerBehind
+        expr: sum(consumer_lag{job="lag-observer"}) > 5
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: warehouse has more than five uncommitted events

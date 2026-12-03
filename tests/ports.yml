@@ -1,0 +1,11 @@
+services:
+  producer:
+    ports: !reset []
+  consumer:
+    ports: !reset []
+  registry:
+    ports: !reset []
+  grafana:
+    ports: !reset []
+  prometheus:
+    ports: !reset []
